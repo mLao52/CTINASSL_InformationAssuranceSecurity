@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign up | WasteNot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-card">
+      <div class="brand">
+        <div class="logo-placeholder">LOGO</div>
+        <span class="brand-name">WASTENOT</span>
+      </div>
+
+      <h1>Sign up</h1>
+
+      <form id="signup-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" maxlength="254" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" maxlength="72" required />
+
+        <ul id="rules" class="rules" aria-live="polite"></ul>
+
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" maxlength="72" required />
+
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <button id="submit-btn" type="submit">Create account</button>
+      </form>
+
+      <p class="switch">Already have an account? <a href="/login.html">Log in</a></p>
+    </main>
+
+    <script src="/js/signup.js" defer></script>
+  </body>
+</html>
