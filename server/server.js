@@ -5,6 +5,7 @@ const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/auth');
+const binRoutes = require('./routes/bins');
 const { requireAuthPage } = require('./middleware/requireAuth');
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
@@ -34,6 +35,7 @@ app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser());
 
 app.use('/api/auth', authRoutes);
+app.use('/api/bins', binRoutes);
 
 app.get('/', (req, res) => res.redirect('/login.html'));
 
