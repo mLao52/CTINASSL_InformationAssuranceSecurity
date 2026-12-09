@@ -19,7 +19,6 @@ function clearError() {
   errorEl.hidden = true;
 }
 
-// Disables the button and counts down the server's lockout.
 function startLockout(seconds) {
   locked = true;
   let remaining = seconds;
@@ -43,13 +42,11 @@ function startLockout(seconds) {
   lockTimer = setInterval(tick, 1000);
 }
 
-// If a valid session already exists, skip the login page.
 (async () => {
   try {
     const res = await fetch('/api/auth/session', { credentials: 'same-origin' });
     if (res.ok) location.replace('/dashboard.html');
   } catch {
-    // Server unreachable: stay on the login page.
   }
 })();
 

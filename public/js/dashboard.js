@@ -1,4 +1,3 @@
-// Static demo data for the monitoring chart. Stays hardcoded as the brief requires.
 const TOTAL_BINS = 9;
 
 const CHART_DATA = [
@@ -52,7 +51,6 @@ async function logout() {
   try {
     await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
   } catch {
-    // Send the user to login even if the request fails.
   }
   location.replace('/login.html');
 }

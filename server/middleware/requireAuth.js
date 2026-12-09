@@ -1,7 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-// Returns the user if the session cookie is valid and not revoked, otherwise null.
 async function getSessionUser(req) {
   const token = req.cookies && req.cookies.session;
   if (!token) return null;
@@ -13,7 +12,7 @@ async function getSessionUser(req) {
     return null;
   }
 
-  const user = await User.findById(payload.sub).select('email sessionVersion');
+  const user = await User.findById(payload.sub).select('email username sessionVersion');
   if (!user || user.sessionVersion !== payload.v) return null;
   return user;
 }

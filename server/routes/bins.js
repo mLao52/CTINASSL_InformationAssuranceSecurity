@@ -5,12 +5,10 @@ const { pickBinFields, validateBinInput } = require('../validators/bins');
 
 const router = express.Router();
 
-// Every bin route requires a valid session.
 router.use(requireAuthApi);
 
 const ID_RE = /^[a-f\d]{24}$/i;
 
-// Starting data for a new user, taken from the screenshot. Bins 7 to 9 are placeholders.
 const SAMPLE_BINS = [
   { name: 'TRASHBIN 1', status: 'half', usageRate: 39 },
   { name: 'TRASHBIN 2', status: 'empty', usageRate: 9 },
@@ -23,7 +21,6 @@ const SAMPLE_BINS = [
   { name: 'TRASHBIN 9', status: 'empty', usageRate: 4 },
 ];
 
-// Only these fields leave the server. owner and internal fields stay private.
 function toDto(bin) {
   return {
     _id: bin._id,
@@ -38,7 +35,6 @@ function bodyOf(req) {
   return req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
 }
 
-// READ (list). If the user has no bins yet, the sample set is inserted first.
 router.get('/', async (req, res, next) => {
   try {
     const find = () => Bin.find({ owner: req.user._id }).sort({ name: 1 }).lean();
@@ -53,7 +49,6 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// CREATE
 router.post('/', async (req, res, next) => {
   try {
     const input = pickBinFields(bodyOf(req));
@@ -72,7 +67,6 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-// READ (one)
 router.get('/:id', async (req, res, next) => {
   try {
     if (!ID_RE.test(req.params.id)) return res.status(400).json({ error: 'Invalid bin id' });
@@ -85,7 +79,6 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
-// UPDATE (partial)
 router.patch('/:id', async (req, res, next) => {
   try {
     if (!ID_RE.test(req.params.id)) return res.status(400).json({ error: 'Invalid bin id' });
@@ -110,7 +103,6 @@ router.patch('/:id', async (req, res, next) => {
   }
 });
 
-// DELETE
 router.delete('/:id', async (req, res, next) => {
   try {
     if (!ID_RE.test(req.params.id)) return res.status(400).json({ error: 'Invalid bin id' });

@@ -16,7 +16,6 @@ const manageList = document.getElementById('bin-manage-list');
 
 let bins = [];
 
-// Wrapper for calls to /api. Redirects to login if the session has ended.
 async function api(path, { method = 'GET', body } = {}) {
   const res = await fetch(`/api${path}`, {
     method,
@@ -45,7 +44,6 @@ function clearFormError() {
   formError.hidden = true;
 }
 
-// Usage list on the dashboard. Names are set with textContent, so user input can't inject HTML.
 function renderUsage() {
   listEl.replaceChildren();
 
@@ -127,7 +125,6 @@ async function loadBins() {
   renderManageList();
 }
 
-// CREATE (no id) or UPDATE (id present)
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   clearFormError();
@@ -160,7 +157,6 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-// DELETE
 deleteBtn.addEventListener('click', async () => {
   if (!idInput.value) return;
   if (!confirm('Delete this bin? This cannot be undone.')) return;

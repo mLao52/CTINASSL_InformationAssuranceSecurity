@@ -3,31 +3,59 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Log in | WasteNot</title>
+    <title>Login | WasteNot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/fonts.css" />
-    <link rel="stylesheet" href="/css/base.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/auth.css" />
   </head>
   <body class="auth-page">
     <main class="auth-card">
       <div class="brand">
-        <div class="logo-placeholder">LOGO</div>
-        <span class="brand-name">WASTENOT</span>
+        <img
+          class="brand-logo"
+          src="/assets/images/WNTBD.png"
+          alt="WasteNot logo"
+        />
       </div>
 
-      <h1>Log in</h1>
+      <h1>Login Form</h1>
+
+      <nav class="tabs" aria-label="Choose a form">
+        <a class="tab active" href="/login.html" aria-current="page">Login</a>
+        <a class="tab" href="/signup.html">Signup</a>
+      </nav>
 
       <p id="notice" class="notice" hidden></p>
 
       <form id="login-form" novalidate>
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="username" maxlength="254" required />
+        <label class="sr-only" for="email">Email address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Email Address"
+          autocomplete="username"
+          maxlength="254"
+          required
+        />
 
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required />
+        <label class="sr-only" for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          maxlength="72"
+          required
+        />
+
+        <span class="forgot">Forgot password?</span>
 
         <label class="checkbox">
           <input id="remember" type="checkbox" />
@@ -36,10 +64,10 @@
 
         <p id="error" class="error" role="alert" hidden></p>
 
-        <button id="submit-btn" type="submit">Log in</button>
+        <button id="submit-btn" type="submit">Login</button>
       </form>
 
-      <p class="switch">No account? <a href="/signup.html">Sign up</a></p>
+      <p class="switch">Not a member? <a href="/signup.html">Signup now</a></p>
     </main>
 
     <script src="/js/login.js" defer></script>

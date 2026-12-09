@@ -39,7 +39,6 @@ app.use('/api/bins', binRoutes);
 
 app.get('/', (req, res) => res.redirect('/login.html'));
 
-// Registered before static middleware so the file can't be fetched without a session.
 app.get('/dashboard.html', requireAuthPage, (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'dashboard.html'));
 });

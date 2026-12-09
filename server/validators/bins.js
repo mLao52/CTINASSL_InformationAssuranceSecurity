@@ -1,7 +1,6 @@
 const NAME_MAX = 40;
 const STATUSES = ['full', 'half', 'empty'];
 
-// Copies only the fields a client may set. Anything else, such as owner or _id, is dropped.
 function pickBinFields(body) {
   const out = {};
   if (body.name !== undefined) out.name = body.name;
@@ -10,7 +9,6 @@ function pickBinFields(body) {
   return out;
 }
 
-// Returns an error message, or null if the input is valid.
 function validateBinInput(input, { creating }) {
   if ((creating || input.name !== undefined)) {
     if (typeof input.name !== 'string' || !input.name.trim()) return 'Name is required';

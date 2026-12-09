@@ -1,4 +1,5 @@
 const form = document.getElementById('signup-form');
+const usernameInput = document.getElementById('username');
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
 const confirmInput = document.getElementById('confirm');
@@ -6,18 +7,17 @@ const rulesEl = document.getElementById('rules');
 const errorEl = document.getElementById('error');
 const submitBtn = document.getElementById('submit-btn');
 
-// These mirror server/validators/auth.js. The server is the real check.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 
 const RULES = [
-  { text: 'At least 8 characters', test: (p) => p.length >= 8 },
-  { text: 'One uppercase letter', test: (p) => /[A-Z]/.test(p) },
-  { text: 'One number', test: (p) => /[0-9]/.test(p) },
-  { text: 'One special character', test: (p) => /[^A-Za-z0-9]/.test(p) },
-  { text: 'No more than 72 bytes', test: (p) => new TextEncoder().encode(p).length <= 72 },
+  { text: '8+ characters', test: (p) => p.length >= 8 },
+  { text: '1 uppercase letter', test: (p) => /[A-Z]/.test(p) },
+  { text: '1 number', test: (p) => /[0-9]/.test(p) },
+  { text: '1 special character', test: (p) => /[^A-Za-z0-9]/.test(p) },
+  { text: 'Max 72 bytes', test: (p) => new TextEncoder().encode(p).length <= 72 },
 ];
 
-// Build the checklist once, then update its classes as the user types.
 const ruleItems = RULES.map((rule) => {
   const li = document.createElement('li');
   li.textContent = rule.text;
@@ -49,20 +49,21 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   clearError();
 
+  const username = usernameInput.value.trim();
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
+  if (!USERNAME_RE.test(username)) {
+    return showError('Username must be 3 to 20 letters, numbers, or underscores.');
+  }
   if (!EMAIL_RE.test(email)) {
-    showError('Enter a valid email address.');
-    return;
+    return showError('Enter a valid email address.');
   }
   if (!RULES.every((rule) => rule.test(password))) {
-    showError('Password does not meet every requirement.');
-    return;
+    return showError('Password does not meet every requirement.');
   }
   if (password !== confirmInput.value) {
-    showError('Passwords do not match.');
-    return;
+    return showError('Passwords do not match.');
   }
 
   submitBtn.disabled = true;
@@ -73,7 +74,7 @@ form.addEventListener('submit', async (event) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ username, email, password }),
     });
 
     const data = await res.json().catch(() => ({}));
@@ -88,6 +89,6 @@ form.addEventListener('submit', async (event) => {
     showError('Could not reach the server. Try again.');
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Create account';
+    submitBtn.textContent = 'Signup';
   }
 });

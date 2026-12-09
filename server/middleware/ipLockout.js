@@ -2,7 +2,6 @@ const IP_MAX_FAILURES = 10;
 const IP_LOCK_MS = 30 * 1000;
 const FAILURE_WINDOW_MS = 15 * 60 * 1000;
 
-// In-memory: resets on server restart and isn't shared across instances.
 const state = new Map();
 
 function remainingLockMs(ip) {
@@ -39,7 +38,6 @@ function recordIpFailure(ip) {
   }
 }
 
-// Drop idle entries so the map doesn't grow forever.
 setInterval(() => {
   const now = Date.now();
   for (const [ip, s] of state) {

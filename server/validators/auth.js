@@ -1,11 +1,18 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MAX_PASSWORD_BYTES = 72; // bcrypt silently ignores anything past 72 bytes
+const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
+const MAX_PASSWORD_BYTES = 72;
 
 function validateEmail(value) {
   return typeof value === 'string' && value.length <= 254 && EMAIL_RE.test(value.trim());
 }
 
-// Returns a list of unmet requirements. An empty list means the password is valid.
+function usernameProblem(value) {
+  if (typeof value !== 'string' || !USERNAME_RE.test(value.trim())) {
+    return 'Username must be 3 to 20 letters, numbers, or underscores';
+  }
+  return null;
+}
+
 function passwordProblems(pw) {
   if (typeof pw !== 'string') return ['a password'];
   const problems = [];
@@ -17,4 +24,4 @@ function passwordProblems(pw) {
   return problems;
 }
 
-module.exports = { validateEmail, passwordProblems, MAX_PASSWORD_BYTES };
+module.exports = { validateEmail, usernameProblem, passwordProblems, MAX_PASSWORD_BYTES };

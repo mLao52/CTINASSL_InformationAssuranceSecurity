@@ -10,14 +10,18 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/fonts.css" />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/layout.css" />
-    <link rel="stylesheet" href="/css/guide.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
   </head>
   <body class="dash">
     <aside class="sidebar">
-      <div class="logo-placeholder">LOGO</div>
+      <div class="sidebar-brand">
+        <img
+          class="brand-logo"
+          src="/assets/images/WNTB.png"
+          alt="WasteNot logo"
+        />
+      </div>
 
       <nav aria-label="Main">
         <button class="nav-item active" type="button" disabled>
@@ -28,7 +32,7 @@
         <button class="nav-item" type="button" disabled>Analytics</button>
       </nav>
 
-      <button id="logout-btn" class="logout" type="button">Log Out</button>
+      <button id="logout-btn" class="logout" type="button">Log out</button>
     </aside>
 
     <div class="main">
@@ -65,17 +69,27 @@
             </svg>
           </button>
 
-          <button class="profile" type="button" disabled>
+          <button id="profile-btn" class="profile" type="button">
             <span class="avatar" aria-hidden="true"></span>
-            MRL.
+            <span id="profile-name">Account</span>
           </button>
         </div>
       </header>
 
       <main class="content">
         <section class="card" aria-labelledby="map-title">
-          <h2 id="map-title">Map</h2>
-          <div class="map-placeholder">Map placeholder</div>
+          <h2 id="map-title">Map view</h2>
+          <div class="map-placeholder">
+            <!--
+    MAP URL: paste the map image's address into src below.
+    <img class="map-img" src="" alt="Map of trash bin locations" />
+  -->
+            <span class="map-label">Map placeholder</span>
+            <span class="dot full pin pin-1"></span>
+            <span class="dot half pin pin-2"></span>
+            <span class="dot empty pin pin-3"></span>
+            <span class="dot full pin pin-4"></span>
+          </div>
           <ul class="legend">
             <li><span class="dot full"></span>Full</li>
             <li><span class="dot half"></span>Half</li>
@@ -84,7 +98,7 @@
         </section>
 
         <section class="card monitor-card" aria-labelledby="monitor-title">
-          <h2 id="monitor-title">Monitoring View</h2>
+          <h2 id="monitor-title">Monitoring view</h2>
 
           <div class="chart-panel">
             <div class="chart-legend">
@@ -102,7 +116,7 @@
 
           <div class="usage-panel">
             <div class="usage-header">
-              <h3>Usage Rate</h3>
+              <h3>usage rate</h3>
               <button id="manage-btn" class="pill-btn" type="button">
                 Manage bins
               </button>
@@ -147,7 +161,7 @@
         </section>
 
         <section>
-          <h3>Reading the Map</h3>
+          <h3>reading the Map</h3>
           <p>
             Each dot on the map is a trash bin, colored by its current status.
             Use the zoom controls to look closer at a cluster of bins.
@@ -156,13 +170,13 @@
         </section>
 
         <section>
-          <h3>Monitoring View</h3>
+          <h3>Monitoring view</h3>
           <p>
             The chart shows how many of the nine bins were full, half, or empty
             at each time of day.
           </p>
           <p>
-            Usage Rate shows how much each bin has been used. Scroll the list to
+            usage Rate shows how much each bin has been used. Scroll the list to
             see all nine bins.
           </p>
         </section>
@@ -225,8 +239,145 @@
       </div>
     </dialog>
 
+    <dialog id="account-dialog" class="guide" aria-labelledby="account-title">
+      <div class="guide-header">
+        <h2 id="account-title">Account</h2>
+        <button
+          id="account-close"
+          class="guide-close"
+          type="button"
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="bins-body account-grid">
+        <section class="account-section">
+          <h3 class="bins-subhead">username</h3>
+          <p class="hint">
+            Current: <span id="current-username">not set</span>
+          </p>
+          <form id="username-form" class="bin-form" novalidate>
+            <label>
+              New username
+              <input
+                id="new-username"
+                type="text"
+                maxlength="20"
+                autocomplete="username"
+              />
+            </label>
+            <label>
+              Current password
+              <input
+                id="username-password"
+                type="password"
+                maxlength="72"
+                autocomplete="current-password"
+              />
+            </label>
+            <p id="username-msg" class="form-error" role="alert" hidden></p>
+            <div class="bin-form-actions">
+              <button id="username-save" type="submit">Change username</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="account-section">
+          <h3 class="bins-subhead">Email</h3>
+          <p class="hint">Current: <span id="current-email"></span></p>
+          <form id="email-form" class="bin-form" novalidate>
+            <label>
+              New email
+              <input
+                id="new-email"
+                type="email"
+                maxlength="254"
+                autocomplete="email"
+              />
+            </label>
+            <label>
+              Current password
+              <input
+                id="email-password"
+                type="password"
+                maxlength="72"
+                autocomplete="current-password"
+              />
+            </label>
+            <p id="email-msg" class="form-error" role="alert" hidden></p>
+            <div class="bin-form-actions">
+              <button id="email-save" type="submit">Change email</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="account-section">
+          <h3 class="bins-subhead">password</h3>
+          <form id="password-form" class="bin-form" novalidate>
+            <label>
+              Current password
+              <input
+                id="current-password"
+                type="password"
+                maxlength="72"
+                autocomplete="current-password"
+              />
+            </label>
+            <label>
+              New password
+              <input
+                id="new-password"
+                type="password"
+                maxlength="72"
+                autocomplete="new-password"
+              />
+            </label>
+            <label>
+              Confirm new password
+              <input
+                id="confirm-password"
+                type="password"
+                maxlength="72"
+                autocomplete="new-password"
+              />
+            </label>
+            <p id="password-msg" class="form-error" role="alert" hidden></p>
+            <div class="bin-form-actions">
+              <button id="password-save" type="submit">Change password</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="account-section">
+          <h3 class="bins-subhead">Delete account</h3>
+          <form id="delete-form" class="bin-form" novalidate>
+            <p class="danger-text">
+              This permanently deletes your account and all of your bins. It
+              cannot be undone.
+            </p>
+            <label>
+              Enter your password to confirm
+              <input
+                id="delete-password"
+                type="password"
+                maxlength="72"
+                autocomplete="current-password"
+              />
+            </label>
+            <p id="delete-msg" class="form-error" role="alert" hidden></p>
+            <div class="bin-form-actions">
+              <button id="delete-save" type="submit">Delete my account</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </dialog>
+
     <script src="/js/guide.js" defer></script>
     <script src="/js/dashboard.js" defer></script>
     <script src="/js/bins.js" defer></script>
+    <script src="/js/account.js" defer></script>
   </body>
 </html>

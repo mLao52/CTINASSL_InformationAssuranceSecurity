@@ -1,0 +1,76 @@
+﻿@font-face {
+  font-family: 'Baron Neue';
+  src: url('/assets/fonts/Baron_Neue.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Baron Neue';
+  src: url('/assets/fonts/Baron_Neue_Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --navy: #021433;
+  --dark-blue: #173363;
+  --blue: #416096;
+  --white: #f5f8fd;
+  --orange: #ff703a;
+  --full: #e5484d;
+  --half: #f5a524;
+  --empty: #7ed957;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: var(--white);
+  background: var(--blue);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Baron Neue', 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
